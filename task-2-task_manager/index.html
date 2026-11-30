@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow | Smart Task Manager</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">✓</span>
+            <h2>TaskFlow<span>.</span></h2>
+        </div>
+
+        <p class="menu-label">MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-item active">▦ Dashboard</a>
+            <a href="#tasks" class="nav-item">☑ My Tasks</a>
+            <a href="#tasks" class="nav-item" data-filter="Personal">♡ Personal</a>
+            <a href="#tasks" class="nav-item" data-filter="Work">▣ Work</a>
+            <a href="#tasks" class="nav-item" data-filter="Study">▤ Study</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Stay productive.</p>
+            <h3>One task at a time.</h3>
+            <span>✦ Keep going!</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="dashboard">
+
+        <!-- TOP NAVBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="welcome">WELCOME BACK 👋</p>
+                <h1>My Dashboard</h1>
+            </div>
+
+            <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☀</button>
+
+        </header>
+
+
+        <!-- GREETING -->
+        <section class="greeting-card">
+
+            <div>
+                <p>YOUR PRODUCTIVITY SPACE</p>
+                <h2>Make today count!</h2>
+                <span>Organize your tasks and achieve your goals.</span>
+            </div>
+
+            <div class="greeting-icon">🚀</div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">▦</div>
+                <p>Total Tasks</p>
+                <h2 id="totalTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Completed</p>
+                <h2 id="completedTasks">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">◷</div>
+                <p>Pending</p>
+                <h2 id="pendingTasks">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- TASK AREA -->
+        <section class="task-section" id="tasks">
+
+            <div class="section-header">
+
+                <div>
+                    <p class="section-subtitle">YOUR DAILY GOALS</p>
+                    <h2>My Tasks</h2>
+                </div>
+
+                <span class="drag-hint">↕ Drag to reorder</span>
+
+            </div>
+
+
+            <!-- ADD TASK FORM -->
+            <form id="taskForm" class="task-form">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What do you need to accomplish?"
+                    maxlength="120"
+                    required
+                >
+
+                <select id="categoryInput">
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button type="submit">+ Add Task</button>
+
+            </form>
+
+
+            <!-- SEARCH AND FILTER -->
+            <div class="filter-bar">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="🔍 Search tasks..."
+                >
+
+                <select id="filterCategory">
+                    <option value="All">All Categories</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <select id="statusFilter">
+                    <option value="All">All Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+            </div>
+
+
+            <!-- TASK LIST -->
+            <div id="taskList"></div>
+
+            <div id="emptyMessage">
+                <div>🎯</div>
+                <h3>No tasks found!</h3>
+                <p>Add a task and start being productive.</p>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 TaskFlow. Designed with ❤️ by Suraj Rakshe.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
